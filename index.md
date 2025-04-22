@@ -35,19 +35,19 @@ flowchart TD
 ## Chapters
 
 1. [Application Snapshot
-](01_application_snapshot_.md)
+](01_application_snapshot_)
 2. [Policy Definition & Sources
-](02_policy_definition___sources_.md)
+](02_policy_definition___sources_)
 3. [Validation Engine (Evaluator)
-](03_validation_engine__evaluator__.md)
+](03_validation_engine__evaluator__)
 4. [Sigstore Verification
-](04_sigstore_verification_.md)
+](04_sigstore_verification_)
 5. [Image & OCI Artifact Handling
-](05_image___oci_artifact_handling_.md)
+](05_image___oci_artifact_handling_)
 6. [Tekton Bundle Tracking
-](06_tekton_bundle_tracking_.md)
+](06_tekton_bundle_tracking_)
 7. [Output Reporting
-](07_output_reporting_.md)
+](07_output_reporting_)
 
 
 ---

@@ -1,6 +1,6 @@
 # Chapter 2: Policy Definition & Sources
 
-In the [previous chapter](01_application_snapshot_.md), we learned how the [Application Snapshot](01_application_snapshot_.md) tells `ec-cli` *which* container images need to be checked. That's like having a list of ingredients for our software recipe.
+In the [previous chapter](01_application_snapshot_), we learned how the [Application Snapshot](01_application_snapshot_) tells `ec-cli` *which* container images need to be checked. That's like having a list of ingredients for our software recipe.
 
 But just knowing the ingredients isn't enough! We need the actual **recipe instructions** – the rules that say what makes an ingredient "good" or "bad". For example, a rule might say "the flour must be organic" or "the eggs must not be expired".
 
@@ -12,7 +12,7 @@ Think of the Policy Definition as the **master configuration** for your validati
 
 1.  **What rules to apply:** Where can `ec-cli` find the actual rule files?
 2.  **What data the rules need:** Sometimes rules need extra information (like a list of allowed licenses). Where is this data located?
-3.  **How to verify signatures:** How can we trust that the rules themselves haven't been tampered with? (We'll cover this more in [Chapter 4: Sigstore Verification](04_sigstore_verification_.md)).
+3.  **How to verify signatures:** How can we trust that the rules themselves haven't been tampered with? (We'll cover this more in [Chapter 4: Sigstore Verification](04_sigstore_verification_)).
 
 The main goal of the Policy Definition is to specify *how* the validation should be performed. It points `ec-cli` to the necessary components – the actual rule code and any supporting data.
 
@@ -69,7 +69,7 @@ sources:
 **Explanation:**
 
 *   `description`: A human-friendly description.
-*   `publicKey`, `rekorUrl`: Parameters used for [Sigstore Verification](04_sigstore_verification_.md) to ensure the image signatures are valid.
+*   `publicKey`, `rekorUrl`: Parameters used for [Sigstore Verification](04_sigstore_verification_) to ensure the image signatures are valid.
 *   `sources`: A list of groups of rule/data locations.
 *   `policy`: An array of URLs pointing to the directories or artifacts containing the actual Rego rule files. `ec-cli` will fetch these. The `//` and `?ref=main` syntax is specific to `go-getter` (the tool `ec-cli` uses) for specifying subdirectories and branches/tags in Git.
 *   `data`: An array of URLs pointing to directories or artifacts containing data files (often YAML or JSON) that the Rego rules might need.
@@ -81,7 +81,7 @@ When you run the command:
 3.  It parses the policy config and sees the `sources`.
 4.  It fetches the Rego files from `github.com/enterprise-contract/ec-policies//policy/release`.
 5.  It fetches the data files from `github.com/enterprise-contract/ec-policies//data`.
-6.  It then uses these downloaded rules and data to validate the images listed in the snapshot. (We'll see how in the [next chapter](03_validation_engine__evaluator__.md)).
+6.  It then uses these downloaded rules and data to validate the images listed in the snapshot. (We'll see how in the [next chapter](03_validation_engine__evaluator__)).
 
 You can also provide the policy configuration in other ways:
 
@@ -222,7 +222,7 @@ sequenceDiagram
 
     This `GetPolicy` method (called for each URL in the `policy` and `data` arrays of the `sources`) is responsible for actually getting the files onto the local machine where `ec-cli` is running, using caching to avoid re-downloading if possible. The returned `dest` path points to a directory containing the fetched Rego or data files.
 
-These fetched files are then passed to the [Validation Engine (Evaluator)](03_validation_engine__evaluator__.md) which executes the rules.
+These fetched files are then passed to the [Validation Engine (Evaluator)](03_validation_engine__evaluator__) which executes the rules.
 
 You can also interact with policies directly using commands like:
 
@@ -234,9 +234,9 @@ You can also interact with policies directly using commands like:
 
 We've now uncovered the "rulebook" for `ec-cli` – the **Policy Definition** tells `ec-cli` *how* to validate, primarily by pointing to **Sources** where the actual Rego rules and data files live (like Git repos or OCI artifacts). You learned how to specify this rulebook using the `--policy` flag and saw how `ec-cli` parses this configuration and fetches the necessary files.
 
-We know *what* to check ([Application Snapshot](01_application_snapshot_.md)) and we have the *rules* ([Policy Definition & Sources](02_policy_definition___sources_.md)). The next step is to see how `ec-cli` actually *runs* these rules against the images.
+We know *what* to check ([Application Snapshot](01_application_snapshot_)) and we have the *rules* ([Policy Definition & Sources](02_policy_definition___sources_)). The next step is to see how `ec-cli` actually *runs* these rules against the images.
 
-Let's dive into the engine room in the next chapter: [Validation Engine (Evaluator)](03_validation_engine__evaluator__.md).
+Let's dive into the engine room in the next chapter: [Validation Engine (Evaluator)](03_validation_engine__evaluator__).
 
 ---
 

@@ -1,6 +1,6 @@
 # Chapter 8: Acceptance Testing Framework
 
-In the previous chapter, [Chapter 7: Bundle Tracking](07_bundle_tracking_.md), we learned how `ec-cli` helps manage the versions of reusable Tekton Task bundles. We've now covered many core features of `ec-cli`. But how do we ensure all these features work together correctly, not just individually, but as a whole system, especially before a new version is released?
+In the previous chapter, [Chapter 7: Bundle Tracking](b2_07_bundle_tracking_), we learned how `ec-cli` helps manage the versions of reusable Tekton Task bundles. We've now covered many core features of `ec-cli`. But how do we ensure all these features work together correctly, not just individually, but as a whole system, especially before a new version is released?
 
 This is where the **Acceptance Testing Framework** comes into play. Think of it as the final, comprehensive quality check for `ec-cli`.
 
@@ -459,7 +459,7 @@ The **Acceptance Testing Framework** is the guardian of `ec-cli`'s quality and r
 3.  **Testcontainers/WireMock:** To create isolated, predictable test environments with mock services.
 4.  **Actual `ec-cli` Execution:** To test the real binary end-to-end.
 
-This framework provides a powerful way to simulate real-world usage, catch regressions, and ensure that all the components we've learned about ([Policy Definition & Evaluation](01_policy_definition___evaluation_.md), [Application Snapshot](02_application_snapshot_.md), [OCI Interaction](04_oci_interaction_.md), [Sigstore Integration](05_sigstore_integration_.md), etc.) work together seamlessly.
+This framework provides a powerful way to simulate real-world usage, catch regressions, and ensure that all the components we've learned about ([Policy Definition & Evaluation](b2_01_policy_definition___evaluation_), [Application Snapshot](b2_02_application_snapshot_), [OCI Interaction](b2_04_oci_interaction_), [Sigstore Integration](b2_05_sigstore_integration_), etc.) work together seamlessly.
 
 ---
 

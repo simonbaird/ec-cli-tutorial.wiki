@@ -1,6 +1,6 @@
 # Chapter 3: Output Reporting
 
-In [Chapter 1: Policy Definition & Evaluation](01_policy_definition___evaluation_.md), we learned how to set the rules (Policies), and in [Chapter 2: Application Snapshot](02_application_snapshot_.md), we saw how to tell `ec-cli` *what* software components (like container images) to check.
+In [Chapter 1: Policy Definition & Evaluation](b2_01_policy_definition___evaluation_), we learned how to set the rules (Policies), and in [Chapter 2: Application Snapshot](b2_02_application_snapshot_), we saw how to tell `ec-cli` *what* software components (like container images) to check.
 
 Now, imagine the judge has checked the cake against the rulebook. How do they tell you the results? Do they just say "good" or "bad"? Or do they give you a detailed scorecard? And what if you need that scorecard in a specific format, maybe one for the competition organizers and a simpler one for your own notes?
 
@@ -188,7 +188,7 @@ This will print the text report to the console, save a JSON report to `detailed_
 
 ## Under the Hood: How Reporting Works
 
-1.  **Gather Raw Results:** After the policy evaluation engine ([Chapter 1: Policy Definition & Evaluation](01_policy_definition___evaluation_.md)) finishes checking each component defined in the [Application Snapshot](02_application_snapshot_.md), `ec-cli` collects all the raw outcomes (violations, warnings, successes) for each component.
+1.  **Gather Raw Results:** After the policy evaluation engine ([Chapter 1: Policy Definition & Evaluation](b2_01_policy_definition___evaluation_)) finishes checking each component defined in the [Application Snapshot](b2_02_application_snapshot_), `ec-cli` collects all the raw outcomes (violations, warnings, successes) for each component.
 2.  **Build Report Structure:** It organizes these raw results into an internal `Report` data structure. This structure holds information about the overall success, details about each component, the policy used, etc.
 3.  **Parse Output Flags:** `ec-cli` checks the `--output` flags provided by the user to determine which format(s) are needed and where to write them (console or file).
 4.  **Format the Output:** For each requested output:
@@ -405,7 +405,7 @@ Understanding how to get and interpret the output is crucial for integrating `ec
 
 Now that we've covered policies, snapshots, and reporting, you might wonder: where do the policies and the image information actually come from? Often, they reside in OCI registries. In the next chapter, we'll explore how `ec-cli` interacts with these registries.
 
-Let's move on to [Chapter 4: OCI Interaction](04_oci_interaction_.md).
+Let's move on to [Chapter 4: OCI Interaction](b2_04_oci_interaction_).
 
 ---
 

@@ -1,8 +1,8 @@
 # Chapter 7: Output Reporting
 
-Welcome to the final core chapter of our `ec-cli` tutorial! In the [previous chapter](06_tekton_bundle_tracking_), we learned how `ec-cli` can track trusted versions of build components using [Tekton Bundle Tracking](06_tekton_bundle_tracking_).
+Welcome to the final core chapter of our `ec-cli` tutorial! In the [previous chapter](b1_06_tekton_bundle_tracking_), we learned how `ec-cli` can track trusted versions of build components using [Tekton Bundle Tracking](b1_06_tekton_bundle_tracking_).
 
-So far, we've seen how `ec-cli` takes inputs ([Application Snapshot](01_application_snapshot_)), applies rules ([Policy Definition & Sources](02_policy_definition___sources_)), uses an engine to evaluate ([Validation Engine (Evaluator)](03_validation_engine__evaluator__)), verifies trust ([Sigstore Verification](04_sigstore_verification_)), fetches artifacts ([Image & OCI Artifact Handling](05_image___oci_artifact_handling_)), and tracks pipeline components ([Tekton Bundle Tracking](06_tekton_bundle_tracking_)).
+So far, we've seen how `ec-cli` takes inputs ([Application Snapshot](b1_01_application_snapshot_)), applies rules ([Policy Definition & Sources](b1_02_policy_definition___sources_)), uses an engine to evaluate ([Validation Engine (Evaluator)](b1_03_validation_engine__evaluator__)), verifies trust ([Sigstore Verification](b1_04_sigstore_verification_)), fetches artifacts ([Image & OCI Artifact Handling](b1_05_image___oci_artifact_handling_)), and tracks pipeline components ([Tekton Bundle Tracking](b1_06_tekton_bundle_tracking_)).
 
 But after all that work, how do we actually *see* the results? Did our image pass the policy checks? What failed? And can we get this information in a format that other tools can understand?
 
@@ -21,7 +21,7 @@ Output Reporting handles taking the raw results from the internal checks and for
 
 ## The Court Reporter Analogy
 
-Think back to our judge analogy for the [Validation Engine (Evaluator)](03_validation_engine__evaluator__). The judge (engine) delivers a verdict based on evidence and rules.
+Think back to our judge analogy for the [Validation Engine (Evaluator)](b1_03_validation_engine__evaluator__). The judge (engine) delivers a verdict based on evidence and rules.
 
 The **Output Reporting** component is like the **court reporter**. Its job is to:
 
@@ -45,7 +45,7 @@ It takes the internal results and makes them presentable and usable for differen
 *   **`summary-markdown`:** A condensed overview formatted as Markdown, suitable for embedding in reports or comments.
 *   **`attestation`:** Outputs the results formatted as an in-toto attestation, which can be signed and stored to prove the validation occurred.
 *   **`vsa`:** Outputs a Verification Summary Attestation (VSA), another type of in-toto attestation specifically summarizing the verification results.
-*   **`policy-input`:** (Advanced) Outputs the combined JSON input data that was fed into the [Validation Engine (Evaluator)](03_validation_engine__evaluator__). Useful for debugging policies.
+*   **`policy-input`:** (Advanced) Outputs the combined JSON input data that was fed into the [Validation Engine (Evaluator)](b1_03_validation_engine__evaluator__). Useful for debugging policies.
 
 ## How to Choose Your Output Format
 
@@ -107,10 +107,10 @@ ec validate image --images snapshot.yaml --policy policy.yaml --output json?show
 Let's trace the journey from internal results to the final output file or console display.
 
 1.  **Gathering Results:** Commands like `ec validate image` run various checks:
-    *   Image Accessibility ([Image & OCI Artifact Handling](05_image___oci_artifact_handling_))
-    *   Signature Verification ([Sigstore Verification](04_sigstore_verification_))
+    *   Image Accessibility ([Image & OCI Artifact Handling](b1_05_image___oci_artifact_handling_))
+    *   Signature Verification ([Sigstore Verification](b1_04_sigstore_verification_))
     *   Attestation Syntax & Signature Checks
-    *   Policy Evaluation ([Validation Engine (Evaluator)](03_validation_engine__evaluator__))
+    *   Policy Evaluation ([Validation Engine (Evaluator)](b1_03_validation_engine__evaluator__))
 2.  **Building the Report Object:** The results of all these checks (pass/fail status, messages, violations, warnings, successes from the policy engine, signatures found) are collected into internal Go structures, primarily `output.Output` which then gets converted into `applicationsnapshot.Report` and `applicationsnapshot.Component`. Think of this as the raw data collected by the court reporter.
 3.  **Parsing Output Request:** `ec-cli` parses the `--output` flag(s) to understand which formats are requested and where to write them (console or file).
 4.  **Formatting:** For each requested output target, the internal `Report` object is passed to a specific formatter function (e.g., `toJUnit`, `toJSON`, `generateTextReport`).
@@ -169,7 +169,7 @@ Let's look at some simplified code concepts related to output reporting.
     }
     ```
 
-    *Explanation:* The `Report` acts as the main container for the validation outcome. It holds a list of `Component` structs, each detailing the results (`Violations`, `Warnings`, `Successes`, overall `Success` status) for a specific container image defined in the [Application Snapshot](01_application_snapshot_).
+    *Explanation:* The `Report` acts as the main container for the validation outcome. It holds a list of `Component` structs, each detailing the results (`Violations`, `Warnings`, `Successes`, overall `Success` status) for a specific container image defined in the [Application Snapshot](b1_01_application_snapshot_).
 
 2.  **Parsing the Output Target (`internal/format/target.go`)**
     This code handles parsing the string provided to `--output`.
@@ -334,7 +334,7 @@ Let's look at some simplified code concepts related to output reporting.
 
 Congratulations! You've reached the end of the core `ec-cli` concepts. In this chapter, you learned about **Output Reporting**, the crucial final step where `ec-cli` presents the results of its validation checks. You saw how it acts like a court reporter, taking the raw findings and formatting them into various outputs like human-readable text, JSON, YAML, JUnit XML, and others using the `--output` flag. This flexibility allows results to be easily consumed by humans, CI/CD pipelines, and other tools.
 
-You now have a solid understanding of the main components of `ec-cli`: defining what to check ([Application Snapshot](01_application_snapshot_)), specifying the rules ([Policy Definition & Sources](02_policy_definition___sources_)), running the checks ([Validation Engine (Evaluator)](03_validation_engine__evaluator__)), ensuring trust ([Sigstore Verification](04_sigstore_verification_)), handling artifacts ([Image & OCI Artifact Handling](05_image___oci_artifact_handling_)), tracking build components ([Tekton Bundle Tracking](06_tekton_bundle_tracking_)), and presenting the results ([Output Reporting](07_output_reporting_)).
+You now have a solid understanding of the main components of `ec-cli`: defining what to check ([Application Snapshot](b1_01_application_snapshot_)), specifying the rules ([Policy Definition & Sources](b1_02_policy_definition___sources_)), running the checks ([Validation Engine (Evaluator)](b1_03_validation_engine__evaluator__)), ensuring trust ([Sigstore Verification](b1_04_sigstore_verification_)), handling artifacts ([Image & OCI Artifact Handling](b1_05_image___oci_artifact_handling_)), tracking build components ([Tekton Bundle Tracking](b1_06_tekton_bundle_tracking_)), and presenting the results ([Output Reporting](b1_07_output_reporting_)).
 
 With this knowledge, you're well-equipped to start using `ec-cli` to secure your software supply chain!
 

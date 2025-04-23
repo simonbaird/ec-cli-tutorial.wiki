@@ -1,6 +1,6 @@
 # Chapter 5: Image & OCI Artifact Handling
 
-In the [previous chapter](04_sigstore_verification_), we learned how [Sigstore Verification](04_sigstore_verification_) helps `ec-cli` trust the authenticity and integrity of software artifacts like container images and their attestations. It's like having a way to verify the official seal on a document.
+In the [previous chapter](b1_04_sigstore_verification_), we learned how [Sigstore Verification](b1_04_sigstore_verification_) helps `ec-cli` trust the authenticity and integrity of software artifacts like container images and their attestations. It's like having a way to verify the official seal on a document.
 
 But where are these documents (images, attestations, signatures) stored, and how does `ec-cli` find and retrieve the specific ones it needs? If Sigstore verification is the notary public, we still need a skilled librarian who knows how to navigate the library shelves to find the right documents to notarize.
 
@@ -38,7 +38,7 @@ Let's break down the key skills of this "librarian":
 3.  **Fetching Specific Items (Artifact Retrieval):**
     *   Once `ec-cli` has the exact address (usually including the digest), it can ask the registry for specific pieces of information:
         *   **Image Configuration:** A file (usually JSON) embedded within the image that contains metadata like the image's architecture, environment variables, entry point, and importantly, its layers and potentially its base image.
-        *   **Attestations & Signatures:** As we saw in [Chapter 4: Sigstore Verification](04_sigstore_verification_), tools like `cosign` store signatures and attestations alongside the image in the registry. `ec-cli` uses `cosign`'s libraries, which interact with the registry to find these items based on the image digest.
+        *   **Attestations & Signatures:** As we saw in [Chapter 4: Sigstore Verification](b1_04_sigstore_verification_), tools like `cosign` store signatures and attestations alongside the image in the registry. `ec-cli` uses `cosign`'s libraries, which interact with the registry to find these items based on the image digest.
         *   **Manifests:** A file describing the contents of an image (like its layers and config file location).
         *   **(Advanced) Files within an Image:** Some policies might need to inspect specific files *inside* the container image (e.g., a license file or a specific configuration file). `ec-cli` can fetch individual layers (parts of the image) and extract specific files if needed.
 
@@ -46,11 +46,11 @@ Let's break down the key skills of this "librarian":
 
 This component works behind the scenes whenever you run commands like `ec validate image`.
 
-1.  You provide an image reference (e.g., in the [Application Snapshot](01_application_snapshot_)).
+1.  You provide an image reference (e.g., in the [Application Snapshot](b1_01_application_snapshot_)).
 2.  `ec-cli` parses the reference.
 3.  It resolves the digest if necessary.
-4.  It interacts with the registry to fetch the image config, attestations, signatures, and any other artifacts required by the policy rules or the validation process itself (like [Sigstore Verification](04_sigstore_verification_)).
-5.  The fetched information is then used as input for the [Validation Engine (Evaluator)](03_validation_engine__evaluator__).
+4.  It interacts with the registry to fetch the image config, attestations, signatures, and any other artifacts required by the policy rules or the validation process itself (like [Sigstore Verification](b1_04_sigstore_verification_)).
+5.  The fetched information is then used as input for the [Validation Engine (Evaluator)](b1_03_validation_engine__evaluator__).
 
 You don't usually interact with this component directly, but understanding its role helps diagnose issues related to registry access or missing artifacts.
 
@@ -174,7 +174,7 @@ Let's peek at some relevant (simplified) code concepts:
     }
     ```
 
-    *Explanation:* This function takes an image reference (preferably with a digest), uses an OCI client to get the image object from the registry, retrieves the configuration file from that object, and returns it as raw JSON data. This JSON data is then used as input for the [Validation Engine (Evaluator)](03_validation_engine__evaluator__).
+    *Explanation:* This function takes an image reference (preferably with a digest), uses an OCI client to get the image object from the registry, retrieves the configuration file from that object, and returns it as raw JSON data. This JSON data is then used as input for the [Validation Engine (Evaluator)](b1_03_validation_engine__evaluator__).
 
 3.  **Fetching Files from Inside an Image:**
 
@@ -237,11 +237,11 @@ Let's peek at some relevant (simplified) code concepts:
 
 ## Conclusion
 
-You've now learned about the "librarian" role within `ec-cli` – the **Image & OCI Artifact Handling** component. It's responsible for understanding image references, finding the exact artifact versions by resolving digests, and fetching necessary items like configurations, signatures, attestations, and even files from OCI container registries. This ensures that the [Sigstore Verification](04_sigstore_verification_) and [Validation Engine (Evaluator)](03_validation_engine__evaluator__) have the correct and necessary information to perform their checks.
+You've now learned about the "librarian" role within `ec-cli` – the **Image & OCI Artifact Handling** component. It's responsible for understanding image references, finding the exact artifact versions by resolving digests, and fetching necessary items like configurations, signatures, attestations, and even files from OCI container registries. This ensures that the [Sigstore Verification](b1_04_sigstore_verification_) and [Validation Engine (Evaluator)](b1_03_validation_engine__evaluator__) have the correct and necessary information to perform their checks.
 
 Sometimes, the information needed isn't directly attached to the image itself but is related through build pipelines. How does `ec-cli` handle tracking information related to Tekton pipelines?
 
-Let's explore that in the next chapter: [Tekton Bundle Tracking](06_tekton_bundle_tracking_).
+Let's explore that in the next chapter: [Tekton Bundle Tracking](b1_06_tekton_bundle_tracking_).
 
 ---
 

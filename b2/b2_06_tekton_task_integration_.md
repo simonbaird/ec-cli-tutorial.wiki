@@ -1,6 +1,6 @@
 # Chapter 6: Tekton Task Integration
 
-In [Chapter 5: Sigstore Integration](05_sigstore_integration_.md), we saw how `ec-cli` acts like a security guard, verifying the digital signatures and attestations of our software artifacts. We now have a powerful tool to check if individual software components meet our security and compliance rules.
+In [Chapter 5: Sigstore Integration](b2_05_sigstore_integration_), we saw how `ec-cli` acts like a security guard, verifying the digital signatures and attestations of our software artifacts. We now have a powerful tool to check if individual software components meet our security and compliance rules.
 
 But how do we use this tool *automatically* every time we build or release software? Manually running `ec validate image` for every change isn't efficient. We need to plug this checking process directly into our automated software delivery workflows, often called CI/CD (Continuous Integration / Continuous Delivery) pipelines.
 
@@ -31,7 +31,7 @@ How can we easily add an `ec-cli` quality control station to our Tekton assembly
 
 4.  **Task Parameters (Instructions for the Station):**
     *   When you use an `ec-cli` Task in your Pipeline, you provide specific instructions via `params`. These are like the settings for the quality control station:
-        *   `IMAGES`: Which container image(s) to check (often passed as an [Application Snapshot](02_application_snapshot_.md) JSON string).
+        *   `IMAGES`: Which container image(s) to check (often passed as an [Application Snapshot](b2_02_application_snapshot_) JSON string).
         *   `POLICY_CONFIGURATION`: Which policy rulebook to use (e.g., the name of a policy resource on your Kubernetes cluster).
         *   `PUBLIC_KEY`: The public key for signature verification (if using keyed signing).
         *   `STRICT`: Should the assembly line stop (`true`) if the check fails, or just record the failure but continue (`false`)?
@@ -122,12 +122,12 @@ By integrating this Task into your CI/CD Pipeline, you automatically enforce you
           --output appstudio=$(results.TEST_OUTPUT.path)
         ```
 4.  **`ec-cli` Validation:** The `ec validate image` command runs, performing all the steps we learned about in previous chapters:
-    *   Parses the [Application Snapshot](02_application_snapshot_.md) (`--images`).
-    *   Loads the [Policy Definition & Evaluation](01_policy_definition___evaluation_.md) configuration (`--policy`).
-    *   Uses [OCI Interaction](04_oci_interaction_.md) to fetch image data, attestations, and signatures.
-    *   Uses [Sigstore Integration](05_sigstore_integration_.md) to verify signatures and attestations (`--public-key`, Rekor checks).
+    *   Parses the [Application Snapshot](b2_02_application_snapshot_) (`--images`).
+    *   Loads the [Policy Definition & Evaluation](b2_01_policy_definition___evaluation_) configuration (`--policy`).
+    *   Uses [OCI Interaction](b2_04_oci_interaction_) to fetch image data, attestations, and signatures.
+    *   Uses [Sigstore Integration](b2_05_sigstore_integration_) to verify signatures and attestations (`--public-key`, Rekor checks).
     *   Evaluates the policies against the fetched data.
-    *   Generates [Output Reporting](03_output_reporting_.md) (`--output appstudio=...`).
+    *   Generates [Output Reporting](b2_03_output_reporting_) (`--output appstudio=...`).
     *   Exits with code 0 for success or non-zero for failure.
 5.  **Task Status Reporting:** Tekton monitors the exit codes of the steps in the Task Pod.
     *   The `verify-enterprise-contract` task includes a final `assert` step that checks the validation result (often from the `TEST_OUTPUT` file) and the `STRICT` parameter.
@@ -253,7 +253,7 @@ This brings automated quality control and security enforcement into your softwar
 
 But policies and the artifacts they check can change over time. How do we track which version of a policy bundle was used for a specific validation?
 
-Let's move on to [Chapter 7: Bundle Tracking](07_bundle_tracking_.md) to explore how `ec-cli` helps manage policy versions.
+Let's move on to [Chapter 7: Bundle Tracking](b2_07_bundle_tracking_) to explore how `ec-cli` helps manage policy versions.
 
 ---
 

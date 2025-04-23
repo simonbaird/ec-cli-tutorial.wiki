@@ -1,6 +1,6 @@
 # Chapter 2: Application Snapshot
 
-In [Chapter 1: Policy Definition & Evaluation](01_policy_definition___evaluation_.md), we learned how `ec-cli` acts like a judge using a rulebook (policies) to check our software. But how does the judge know exactly *what* software needs checking? Does it check just one container image? Multiple images? Maybe something else?
+In [Chapter 1: Policy Definition & Evaluation](b2_01_policy_definition___evaluation_), we learned how `ec-cli` acts like a judge using a rulebook (policies) to check our software. But how does the judge know exactly *what* software needs checking? Does it check just one container image? Multiple images? Maybe something else?
 
 This is where the **Application Snapshot** comes in.
 
@@ -31,7 +31,7 @@ Manually running `ec-cli` separately for each image is tedious and doesn't captu
 
 3.  **The Input:**
     *   The Application Snapshot is the primary *input* that defines the scope of what `ec-cli` needs to validate.
-    *   `ec-cli` takes this list and applies the [Policies](01_policy_definition___evaluation_.md) to *each* component listed in the snapshot.
+    *   `ec-cli` takes this list and applies the [Policies](b2_01_policy_definition___evaluation_) to *each* component listed in the snapshot.
 
 **Analogy:** If policy is the *rulebook*, the Application Snapshot is the *list of players* that need to be checked against that rulebook.
 
@@ -76,8 +76,8 @@ ec validate image --images my-app-v1.2.0-snapshot.yaml \
 2.  Identify the two components: `frontend-component` and `backend-component`.
 3.  For *each* component:
     *   Gather information about its container image (`quay.io/my-org/frontend:v1.2.0`, then `quay.io/my-org/backend:v1.2.0`).
-    *   Evaluate that image against the rules defined in the `my-org/standard-policy` [Policy](01_policy_definition___evaluation_.md).
-4.  Combine the results for all components into a final report (covered in [Output Reporting](03_output_reporting_.md)).
+    *   Evaluate that image against the rules defined in the `my-org/standard-policy` [Policy](b2_01_policy_definition___evaluation_).
+4.  Combine the results for all components into a final report (covered in [Output Reporting](b2_03_output_reporting_)).
 
 You can also provide the snapshot spec directly as a JSON string:
 
@@ -274,11 +274,11 @@ This shows that the `ApplicationSnapshotImage` struct holds references to both t
 
 The **Application Snapshot** is the crucial input that tells `ec-cli` *what* to validate. It's a manifest, often a YAML or JSON file, listing the specific container images (and potentially other components) that make up a particular release of your application.
 
-By using the `--images` flag with `ec validate image`, you provide this list to `ec-cli`. It then iterates through each component, applying the [Policies](01_policy_definition___evaluation_.md) we defined in Chapter 1.
+By using the `--images` flag with `ec validate image`, you provide this list to `ec-cli`. It then iterates through each component, applying the [Policies](b2_01_policy_definition___evaluation_) we defined in Chapter 1.
 
 Now that we know *how* to define rules (Policies) and *what* software to check (Application Snapshot), the next logical step is to understand how `ec-cli` tells us the results of its checks.
 
-Let's move on to [Chapter 3: Output Reporting](03_output_reporting_.md) to see how `ec-cli` presents the validation outcomes.
+Let's move on to [Chapter 3: Output Reporting](b2_03_output_reporting_) to see how `ec-cli` presents the validation outcomes.
 
 ---
 

@@ -42,21 +42,21 @@ flowchart TD
 ## Chapters
 
 1. [Policy Definition & Evaluation
-](01_policy_definition___evaluation_.md)
+](b2_01_policy_definition___evaluation_)
 2. [Application Snapshot
-](02_application_snapshot_.md)
+](b2_02_application_snapshot_)
 3. [Output Reporting
-](03_output_reporting_.md)
+](b2_03_output_reporting_)
 4. [OCI Interaction
-](04_oci_interaction_.md)
+](b2_04_oci_interaction_)
 5. [Sigstore Integration
-](05_sigstore_integration_.md)
+](b2_05_sigstore_integration_)
 6. [Tekton Task Integration
-](06_tekton_task_integration_.md)
+](b2_06_tekton_task_integration_)
 7. [Bundle Tracking
-](07_bundle_tracking_.md)
+](b2_07_bundle_tracking_)
 8. [Acceptance Testing Framework
-](08_acceptance_testing_framework_.md)
+](b2_08_acceptance_testing_framework_)
 
 
 ---

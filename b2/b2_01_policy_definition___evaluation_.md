@@ -31,7 +31,7 @@ Let's break down the core ideas:
         *   OCI registries (like Docker Hub or Quay.io, where policies can be stored as OCI artifacts)
 
 2.  **Artifact (The Cake / The Player):**
-    *   This is the "thing" we want to check against the rules. In `ec-cli`, this is often a container image, but it could also be other files or data. We'll learn more about how `ec-cli` gathers information about artifacts in the [Application Snapshot](02_application_snapshot_.md) chapter.
+    *   This is the "thing" we want to check against the rules. In `ec-cli`, this is often a container image, but it could also be other files or data. We'll learn more about how `ec-cli` gathers information about artifacts in the [Application Snapshot](b2_02_application_snapshot_) chapter.
 
 3.  **Policy Evaluation (The Judging):**
     *   This is the process where `ec-cli` takes the artifact, fetches the relevant policies (rules), and checks if the artifact complies with those rules.
@@ -67,7 +67,7 @@ Let's revisit our simple use case: *Verify if a container image is built using a
     *   `--image`: Specifies the container image (the artifact) we want to check.
     *   `--policy`: Tells `ec-cli` *which* set of policies to use (this configuration might point to the Git repo we mentioned earlier, or an OCI artifact, or a Kubernetes resource).
 
-4.  **Get the Results:** `ec-cli` runs the evaluation. It checks the image's base image and vulnerability scan results (we'll see how it gets this info in [Application Snapshot](02_application_snapshot_.md)) against the Rego rules it fetched. The output will tell you if the image passed or failed, and why. We'll cover this in detail in the [Output Reporting](03_output_reporting_.md) chapter.
+4.  **Get the Results:** `ec-cli` runs the evaluation. It checks the image's base image and vulnerability scan results (we'll see how it gets this info in [Application Snapshot](b2_02_application_snapshot_)) against the Rego rules it fetched. The output will tell you if the image passed or failed, and why. We'll cover this in detail in the [Output Reporting](b2_03_output_reporting_) chapter.
 
     *   **Success:** All rules passed!
     *   **Failure:** One or more critical rules failed (e.g., wrong base image, critical vulnerability found).
@@ -82,11 +82,11 @@ What happens internally when you run `ec validate image`?
 1.  **Parse Input:** `ec-cli` reads the command-line arguments (image reference, policy reference, etc.).
 2.  **Load Policy Configuration:** It figures out *where* the policy rules and associated configuration live based on the `--policy` flag (Git, OCI, Kubernetes).
 3.  **Fetch Policy Code:** It downloads the actual Rego policy code and any associated data files from the specified sources (using logic similar to `ec fetch policy`).
-4.  **Gather Artifact Data:** It collects information about the specified image(s), such as metadata, attestations (like vulnerability scans or SBOMs), and signatures. This collected data is often structured as an [Application Snapshot](02_application_snapshot_.md).
+4.  **Gather Artifact Data:** It collects information about the specified image(s), such as metadata, attestations (like vulnerability scans or SBOMs), and signatures. This collected data is often structured as an [Application Snapshot](b2_02_application_snapshot_).
 5.  **Prepare Input for Evaluator:** It bundles the gathered artifact data into a format (usually JSON) that the policy engine can understand.
 6.  **Evaluate:** It feeds the policy code and the artifact data (as input) into an evaluation engine (like OPA or Conftest). The engine runs the Rego rules against the input.
 7.  **Process Results:** It takes the raw results from the engine (passes, failures, warnings).
-8.  **Generate Report:** It formats these results into a user-friendly report based on the requested output format ([Output Reporting](03_output_reporting_.md)).
+8.  **Generate Report:** It formats these results into a user-friendly report based on the requested output format ([Output Reporting](b2_03_output_reporting_)).
 
 **Simplified Sequence Diagram:**
 
@@ -263,7 +263,7 @@ We've learned that Policy Definition & Evaluation is the core engine of `ec-cli`
 
 Think of it as the automated "judge" ensuring your software "cake" follows the "rulebook".
 
-But how does the judge get the specific details about the cake to check against the rules? In the next chapter, we'll explore the [Application Snapshot](02_application_snapshot_.md), which represents the collected data about the artifact being evaluated.
+But how does the judge get the specific details about the cake to check against the rules? In the next chapter, we'll explore the [Application Snapshot](b2_02_application_snapshot_), which represents the collected data about the artifact being evaluated.
 
 ---
 

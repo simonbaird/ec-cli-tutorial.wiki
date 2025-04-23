@@ -1,6 +1,6 @@
 # Chapter 4: Sigstore Verification
 
-In the [previous chapter](03_validation_engine__evaluator__), we saw how the [Validation Engine (Evaluator)](03_validation_engine__evaluator__) acts like a judge, applying rules from our policy to the evidence (data about our container images). But a crucial question remains: how can the judge trust the evidence?
+In the [previous chapter](b1_03_validation_engine__evaluator__), we saw how the [Validation Engine (Evaluator)](b1_03_validation_engine__evaluator__) acts like a judge, applying rules from our policy to the evidence (data about our container images). But a crucial question remains: how can the judge trust the evidence?
 
 Imagine someone gives the judge a document claiming a container image passed security scans. How does the judge know this document is real and hasn't been forged or altered? This is where **Sigstore Verification** comes in.
 
@@ -28,7 +28,7 @@ Sigstore Verification provides the mechanism to check the digital "seals" (signa
 
 ## How `ec-cli` Uses Sigstore Verification
 
-`ec-cli` doesn't perform the cryptographic operations directly. Instead, it uses the libraries provided by `cosign` to handle the verification heavy lifting. The instructions for *how* to verify are given in the [Policy Definition & Sources](02_policy_definition___sources_).
+`ec-cli` doesn't perform the cryptographic operations directly. Instead, it uses the libraries provided by `cosign` to handle the verification heavy lifting. The instructions for *how* to verify are given in the [Policy Definition & Sources](b1_02_policy_definition___sources_).
 
 Remember the policy configuration file from Chapter 2? It contains clues for `ec-cli` on how to verify signatures:
 
@@ -68,11 +68,11 @@ ignoreRekor: true
 
 When `ec validate image` runs:
 
-1.  It identifies an image from the [Application Snapshot](01_application_snapshot_).
-2.  It finds associated signatures and attestations in the OCI registry (more on this in the [next chapter](05_image___oci_artifact_handling_)).
-3.  It reads the verification rules (`publicKey` or `identity`, `rekorUrl`, `ignoreRekor`) from the [Policy Definition & Sources](02_policy_definition___sources_).
+1.  It identifies an image from the [Application Snapshot](b1_01_application_snapshot_).
+2.  It finds associated signatures and attestations in the OCI registry (more on this in the [next chapter](b1_05_image___oci_artifact_handling_)).
+3.  It reads the verification rules (`publicKey` or `identity`, `rekorUrl`, `ignoreRekor`) from the [Policy Definition & Sources](b1_02_policy_definition___sources_).
 4.  **It calls the `cosign` libraries to perform Sigstore verification.**
-5.  If verification passes, the signatures/attestations are considered trustworthy and can be used as input for the [Validation Engine (Evaluator)](03_validation_engine__evaluator__).
+5.  If verification passes, the signatures/attestations are considered trustworthy and can be used as input for the [Validation Engine (Evaluator)](b1_03_validation_engine__evaluator__).
 6.  If verification fails, `ec-cli` flags this as an error. The associated attestations might be ignored or cause the overall validation to fail.
 
 ## Under the Hood: Verifying the Seals
@@ -171,7 +171,7 @@ sequenceDiagram
     ```
     *Explanation:* The `ValidateImage` function calls methods like `ValidateAttestationSignature` on the image object `a`. These methods use the `cosign.CheckOpts` (configured based on the policy) to invoke the actual verification routines from the `cosign` library.
 
-3.  **Using Verification Results:** The results (success/failure, verified signatures/attestations) are stored in the `output.Output` object. Attestations that pass verification are then used by the [Validation Engine (Evaluator)](03_validation_engine__evaluator__).
+3.  **Using Verification Results:** The results (success/failure, verified signatures/attestations) are stored in the `output.Output` object. Attestations that pass verification are then used by the [Validation Engine (Evaluator)](b1_03_validation_engine__evaluator__).
 
 4.  **(Advanced) Rego Integration:** Policies written in Rego can also directly invoke Sigstore verification using built-in functions.
 
@@ -202,11 +202,11 @@ sequenceDiagram
 
 ## Conclusion
 
-You've learned about Sigstore Verification – `ec-cli`'s mechanism for ensuring trust in container images and attestations. It acts like a digital notary, using tools like `cosign`, `Fulcio`, and `Rekor` to check digital signatures. We saw how the [Policy Definition & Sources](02_policy_definition___sources_) control whether to use public keys or keyless identity verification, and whether to consult the Rekor transparency log. This verification step is crucial for providing trustworthy evidence to the [Validation Engine (Evaluator)](03_validation_engine__evaluator__).
+You've learned about Sigstore Verification – `ec-cli`'s mechanism for ensuring trust in container images and attestations. It acts like a digital notary, using tools like `cosign`, `Fulcio`, and `Rekor` to check digital signatures. We saw how the [Policy Definition & Sources](b1_02_policy_definition___sources_) control whether to use public keys or keyless identity verification, and whether to consult the Rekor transparency log. This verification step is crucial for providing trustworthy evidence to the [Validation Engine (Evaluator)](b1_03_validation_engine__evaluator__).
 
 Now that we understand how `ec-cli` verifies the authenticity of artifacts, let's look closer at how it actually finds and handles these artifacts (images, signatures, attestations) in container registries.
 
-Next up: [Image & OCI Artifact Handling](05_image___oci_artifact_handling_).
+Next up: [Image & OCI Artifact Handling](b1_05_image___oci_artifact_handling_).
 
 ---
 

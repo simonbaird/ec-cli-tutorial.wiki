@@ -1,6 +1,6 @@
 # Chapter 7: Bundle Tracking
 
-In [Chapter 6: Tekton Task Integration](06_tekton_task_integration_.md), we saw how to plug `ec-cli` checks into our automated Tekton pipelines using pre-built Tasks. These tasks often rely on reusable components like standard Tekton Tasks provided as OCI images, known as "Tekton Bundles".
+In [Chapter 6: Tekton Task Integration](b2_06_tekton_task_integration_), we saw how to plug `ec-cli` checks into our automated Tekton pipelines using pre-built Tasks. These tasks often rely on reusable components like standard Tekton Tasks provided as OCI images, known as "Tekton Bundles".
 
 But these reusable bundles get updated over time! Imagine your organization maintains a standard "build-image" Tekton Task bundle. A new version is released with security fixes. How do you keep track of which version is the currently approved, "trusted" one? How do you manage the transition, giving teams time to update their pipelines before the old version is disallowed?
 
@@ -142,7 +142,7 @@ This tracking data can then be used by policies (often loaded as policy data) to
 1.  **Parse Flags:** `ec track bundle` reads the command-line arguments (`--bundle`, `--git`, `--input`, `--output`, `--prune`, `--freshen`, etc.).
 2.  **Load Existing Data:** If `--input` is provided, it reads the YAML content from the file or pulls the OCI artifact layers and parses the YAML data into an internal `Tracker` structure.
 3.  **Resolve References:** For each new `--bundle` or `--git` reference provided:
-    *   It uses [OCI Interaction](04_oci_interaction_.md) client libraries to resolve image tags to their current digests (`sha256:...`).
+    *   It uses [OCI Interaction](b2_04_oci_interaction_) client libraries to resolve image tags to their current digests (`sha256:...`).
     *   It uses Git client libraries to resolve Git references to commit SHAs (especially if no SHA is provided and `--freshen` is used).
 4.  **Check Bundle Type (OCI Only):** For OCI bundles, it may check if the artifact actually contains Tekton Task definitions.
 5.  **Add New Entries:** It calculates the `effective_on` date (default: today + 30 days) and adds new `taskRecord` entries to the `Tracker` data structure for the newly resolved digests/commits.
@@ -381,7 +381,7 @@ This structured tracking data can then be consumed by policies to enforce that C
 
 Now that we've covered the core functionalities of `ec-cli`, how can we ensure the tool itself works correctly and continues to meet expectations as it evolves?
 
-Let's move on to the final chapter, [Chapter 8: Acceptance Testing Framework](08_acceptance_testing_framework_.md), to see how `ec-cli` uses testing to maintain its quality.
+Let's move on to the final chapter, [Chapter 8: Acceptance Testing Framework](b2_08_acceptance_testing_framework_), to see how `ec-cli` uses testing to maintain its quality.
 
 ---
 

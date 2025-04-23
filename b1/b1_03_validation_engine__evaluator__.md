@@ -1,6 +1,6 @@
 # Chapter 3: Validation Engine (Evaluator)
 
-In the [previous chapter](02_policy_definition___sources_), we learned about [Policy Definition & Sources](02_policy_definition___sources_), which act as the "rulebook" for `ec-cli`. We know how to tell `ec-cli` *which* images to check using the [Application Snapshot](01_application_snapshot_) (the ingredients list) and *what rules* to use ([Policy Definition & Sources](02_policy_definition___sources_) - the recipe).
+In the [previous chapter](b1_02_policy_definition___sources_), we learned about [Policy Definition & Sources](b1_02_policy_definition___sources_), which act as the "rulebook" for `ec-cli`. We know how to tell `ec-cli` *which* images to check using the [Application Snapshot](b1_01_application_snapshot_) (the ingredients list) and *what rules* to use ([Policy Definition & Sources](b1_02_policy_definition___sources_) - the recipe).
 
 But who actually takes the recipe and checks if the ingredients meet the requirements? We need someone (or something!) to perform the actual inspection and deliver a verdict.
 
@@ -10,8 +10,8 @@ This is the job of the **Validation Engine**, also known as the **Evaluator**.
 
 Imagine you have:
 
-1.  The list of ingredients for your cake (the container images from the [Application Snapshot](01_application_snapshot_)).
-2.  The recipe with strict instructions (the rules fetched via the [Policy Definition & Sources](02_policy_definition___sources_)), like "use organic eggs" or "no artificial sweeteners allowed".
+1.  The list of ingredients for your cake (the container images from the [Application Snapshot](b1_01_application_snapshot_)).
+2.  The recipe with strict instructions (the rules fetched via the [Policy Definition & Sources](b1_02_policy_definition___sources_)), like "use organic eggs" or "no artificial sweeteners allowed".
 
 You need a process to *actually compare* the ingredients against the recipe's rules and decide if the cake can be baked (or if the software can be released). The Validation Engine is that process. It's the core component that *executes* the rules against the data.
 
@@ -19,8 +19,8 @@ You need a process to *actually compare* the ingredients against the recipe's ru
 
 Think of the Validation Engine like a **judge** in a courtroom:
 
-*   **The Rulebook:** The judge receives the laws and regulations relevant to the case. This is like the **Policy Rules** (written in Rego) that `ec-cli` fetched based on your [Policy Definition & Sources](02_policy_definition___sources_).
-*   **The Evidence:** The judge examines the evidence presented. This is like the **Input Data** that `ec-cli` gathers about your container images (e.g., image details, security scan results found in attestations, configuration files). This data often comes from processing the [Application Snapshot](01_application_snapshot_) and related information.
+*   **The Rulebook:** The judge receives the laws and regulations relevant to the case. This is like the **Policy Rules** (written in Rego) that `ec-cli` fetched based on your [Policy Definition & Sources](b1_02_policy_definition___sources_).
+*   **The Evidence:** The judge examines the evidence presented. This is like the **Input Data** that `ec-cli` gathers about your container images (e.g., image details, security scan results found in attestations, configuration files). This data often comes from processing the [Application Snapshot](b1_01_application_snapshot_) and related information.
 *   **The Verdict:** The judge applies the rulebook to the evidence and delivers a verdict – guilty, not guilty, maybe with some warnings. This is like the **Results** the Validation Engine produces:
     *   **Successes:** Rules that passed.
     *   **Failures/Violations:** Rules that failed (the "guilty" verdict).
@@ -35,23 +35,23 @@ You don't need to be an expert in Conftest or OPA to use `ec-cli`. The important
 
 ## Inputs and Outputs
 
-*   **Input 1: Policy Rules:** These are the `.rego` files fetched from the sources defined in your [Policy Definition & Sources](02_policy_definition___sources_).
-*   **Input 2: Input Data:** This is a structured data format (usually JSON) prepared by `ec-cli`. It contains details about the specific [Application Snapshot](01_application_snapshot_) component being checked, including its attestations, configuration, and other relevant metadata gathered during checks like [Sigstore Verification](04_sigstore_verification_).
-*   **Output: Results:** A structured list of outcomes (successes, failures, warnings, exceptions), which are then used for [Output Reporting](07_output_reporting_).
+*   **Input 1: Policy Rules:** These are the `.rego` files fetched from the sources defined in your [Policy Definition & Sources](b1_02_policy_definition___sources_).
+*   **Input 2: Input Data:** This is a structured data format (usually JSON) prepared by `ec-cli`. It contains details about the specific [Application Snapshot](b1_01_application_snapshot_) component being checked, including its attestations, configuration, and other relevant metadata gathered during checks like [Sigstore Verification](b1_04_sigstore_verification_).
+*   **Output: Results:** A structured list of outcomes (successes, failures, warnings, exceptions), which are then used for [Output Reporting](b1_07_output_reporting_).
 
 ## How `ec-cli` Uses the Engine
 
 You typically don't interact with the Validation Engine directly. Instead, commands like `ec validate image` orchestrate the process:
 
-1.  Parse the [Application Snapshot](01_application_snapshot_) (`--images`).
-2.  Parse the [Policy Definition & Sources](02_policy_definition___sources_) (`--policy`).
+1.  Parse the [Application Snapshot](b1_01_application_snapshot_) (`--images`).
+2.  Parse the [Policy Definition & Sources](b1_02_policy_definition___sources_) (`--policy`).
 3.  Fetch the required Policy Rules (Rego) and Data files.
 4.  For each image in the snapshot:
-    *   Gather relevant data (image config, attestations, etc.). Perform checks like [Sigstore Verification](04_sigstore_verification_).
+    *   Gather relevant data (image config, attestations, etc.). Perform checks like [Sigstore Verification](b1_04_sigstore_verification_).
     *   Format this data into a JSON input document.
     *   **Invoke the Validation Engine**, passing it the fetched rules and the input JSON.
     *   Collect the results (Successes, Failures, Warnings) from the engine.
-5.  Format and display the final report ([Output Reporting](07_output_reporting_)).
+5.  Format and display the final report ([Output Reporting](b1_07_output_reporting_)).
 
 The engine is the heart of step 4c.
 
@@ -168,15 +168,15 @@ Let's look at some simplified code concepts:
         return out, nil
     }
     ```
-    *Explanation:* This shows the main loop where `ec-cli` iterates through its configured `evaluators` (usually just one, like the Conftest evaluator). It creates the `EvaluationTarget` (telling the engine where the input JSON is) and calls `e.Evaluate`. The returned `results` (a slice of `Outcome` structs) are collected and eventually passed to the [Output Reporting](07_output_reporting_) system.
+    *Explanation:* This shows the main loop where `ec-cli` iterates through its configured `evaluators` (usually just one, like the Conftest evaluator). It creates the `EvaluationTarget` (telling the engine where the input JSON is) and calls `e.Evaluate`. The returned `results` (a slice of `Outcome` structs) are collected and eventually passed to the [Output Reporting](b1_07_output_reporting_) system.
 
 ## Conclusion
 
-You've learned about the **Validation Engine (Evaluator)**, the crucial component in `ec-cli` that acts like a judge. It takes the "rulebook" (Policy Rules) and the "evidence" (Input Data prepared from the [Application Snapshot](01_application_snapshot_) and attestations) and delivers a "verdict" (Successes, Failures, Warnings). We saw that `ec-cli` typically uses Conftest for this task and how the `ec validate image` command orchestrates calling the engine.
+You've learned about the **Validation Engine (Evaluator)**, the crucial component in `ec-cli` that acts like a judge. It takes the "rulebook" (Policy Rules) and the "evidence" (Input Data prepared from the [Application Snapshot](b1_01_application_snapshot_) and attestations) and delivers a "verdict" (Successes, Failures, Warnings). We saw that `ec-cli` typically uses Conftest for this task and how the `ec validate image` command orchestrates calling the engine.
 
 The input data given to the engine often includes results from cryptographic verification, like checking digital signatures on attestations. How does `ec-cli` ensure this data is authentic and hasn't been tampered with? That's where our next topic comes in.
 
-Let's move on to learn about ensuring trust in the evidence: [Sigstore Verification](04_sigstore_verification_).
+Let's move on to learn about ensuring trust in the evidence: [Sigstore Verification](b1_04_sigstore_verification_).
 
 ---
 

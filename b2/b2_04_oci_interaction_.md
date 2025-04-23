@@ -1,6 +1,6 @@
 # Chapter 4: OCI Interaction
 
-In the previous chapter, [Chapter 3: Output Reporting](03_output_reporting_.md), we saw how `ec-cli` presents the results of its checks. But where does `ec-cli` get all the information *about* the container images it needs to check? How does it know the image's configuration, find its security signatures, or download its attestations like vulnerability scans?
+In the previous chapter, [Chapter 3: Output Reporting](b2_03_output_reporting_), we saw how `ec-cli` presents the results of its checks. But where does `ec-cli` get all the information *about* the container images it needs to check? How does it know the image's configuration, find its security signatures, or download its attestations like vulnerability scans?
 
 This chapter introduces **OCI Interaction**, the mechanism `ec-cli` uses to communicate with container registries.
 
@@ -8,7 +8,7 @@ This chapter introduces **OCI Interaction**, the mechanism `ec-cli` uses to comm
 
 Imagine a vast warehouse filled with boxes. Each box contains a specific product (a container image). The warehouse has a system for finding boxes (e.g., `quay.io/my-org/my-app:v1.0`), checking their labels (signatures, attestations), and looking inside (image configuration, layers).
 
-Container registries (like Docker Hub, Quay.io, Google Artifact Registry, etc.) are like these warehouses for software containers. They follow standards defined by the Open Container Initiative (OCI). When `ec-cli` needs to validate a container image specified in an [Application Snapshot](02_application_snapshot_.md), it needs a way to:
+Container registries (like Docker Hub, Quay.io, Google Artifact Registry, etc.) are like these warehouses for software containers. They follow standards defined by the Open Container Initiative (OCI). When `ec-cli` needs to validate a container image specified in an [Application Snapshot](b2_02_application_snapshot_), it needs a way to:
 
 1.  **Locate** the specific image "box" in the registry "warehouse".
 2.  **Retrieve** information *about* the image (its configuration, build details).
@@ -48,10 +48,10 @@ ec validate image --image quay.io/my-org/my-app:v1.0 \
 1.  **Parse Image Reference:** It understands `quay.io/my-org/my-app:v1.0` refers to an image in the `quay.io` registry.
 2.  **Resolve Digest (Tag-to-Digest):** Container image tags (like `:v1.0`) can be moved. For reliable verification, `ec-cli` often first asks the registry: "What is the unique, unchanging digest (`sha256:...`) currently pointed to by the tag `v1.0` for `quay.io/my-org/my-app`?" This ensures it checks the *exact* version intended.
 3.  **Fetch Manifest & Config:** It contacts the registry (`quay.io`) and requests the image manifest for the resolved digest. From the manifest, it finds and fetches the image configuration file. This information is needed for many policy rules (e.g., checking labels, base image).
-4.  **Fetch Signatures & Attestations:** `ec-cli` (often using integrated libraries like Cosign) queries the registry for associated signatures and attestations (like SLSA provenance, SBOMs, vulnerability reports) linked to the image digest. These are crucial inputs for security policies. We'll learn more about this in [Chapter 5: Sigstore Integration](05_sigstore_integration_.md).
+4.  **Fetch Signatures & Attestations:** `ec-cli` (often using integrated libraries like Cosign) queries the registry for associated signatures and attestations (like SLSA provenance, SBOMs, vulnerability reports) linked to the image digest. These are crucial inputs for security policies. We'll learn more about this in [Chapter 5: Sigstore Integration](b2_05_sigstore_integration_).
 5.  **Fetch Layers (If Needed):** Some advanced policies might require checking for specific files within the image (e.g., checking configuration files, looking for specific license files). If needed, `ec-cli` can fetch the image layers and extract the required files.
 
-All this fetched data (config, attestations, etc.) becomes part of the input fed into the [Policy Definition & Evaluation](01_policy_definition___evaluation_.md) engine.
+All this fetched data (config, attestations, etc.) becomes part of the input fed into the [Policy Definition & Evaluation](b2_01_policy_definition___evaluation_) engine.
 
 ## Under the Hood: The Communication Flow
 
@@ -300,7 +300,7 @@ While much of this happens automatically when you run validation commands, under
 
 This fetched data, especially signatures and attestations, is often related to cryptographic verification. In the next chapter, we'll delve deeper into how `ec-cli` specifically handles digital signatures using a popular standard.
 
-Let's move on to [Chapter 5: Sigstore Integration](05_sigstore_integration_.md).
+Let's move on to [Chapter 5: Sigstore Integration](b2_05_sigstore_integration_).
 
 ---
 

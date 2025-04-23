@@ -1,6 +1,6 @@
 # Chapter 5: Sigstore Integration
 
-In the [previous chapter](04_oci_interaction_.md), we saw how `ec-cli` acts like a warehouse worker, fetching container images (boxes) and their related information from OCI registries (warehouses). But how do we know if the box hasn't been tampered with? How do we verify the authenticity seals and the accompanying paperwork?
+In the [previous chapter](b2_04_oci_interaction_), we saw how `ec-cli` acts like a warehouse worker, fetching container images (boxes) and their related information from OCI registries (warehouses). But how do we know if the box hasn't been tampered with? How do we verify the authenticity seals and the accompanying paperwork?
 
 This is where **Sigstore Integration** comes in. It's like the security guard for our software artifacts.
 
@@ -59,12 +59,12 @@ You don't usually need to run `cosign` commands manually when using `ec-cli` for
 
 Here's how it works:
 
-1.  **Policy Defines Requirements:** Your [Policy Definition & Evaluation](01_policy_definition___evaluation_.md) rules specify *what* needs to be verified. The policy might say:
+1.  **Policy Defines Requirements:** Your [Policy Definition & Evaluation](b2_01_policy_definition___evaluation_) rules specify *what* needs to be verified. The policy might say:
     *   "This image must be signed with this specific public key." (Keyed)
     *   "This image must be signed by someone with the identity `developer@example.com` issued by `https://oidc.example.com`, and the signature must be in Rekor." (Keyless)
     *   "This image must have a valid SLSA provenance attestation."
 
-2.  **`ec-cli` Fetches Artifacts:** When you run `ec validate image`, `ec-cli` uses its [OCI Interaction](04_oci_interaction_.md) capabilities to fetch the container image *and* any associated signatures or attestations stored alongside it in the registry.
+2.  **`ec-cli` Fetches Artifacts:** When you run `ec validate image`, `ec-cli` uses its [OCI Interaction](b2_04_oci_interaction_) capabilities to fetch the container image *and* any associated signatures or attestations stored alongside it in the registry.
 
 3.  **`ec-cli` Calls Cosign Libraries:** Based on the policy requirements, `ec-cli` uses Cosign's underlying libraries to perform the verification:
     *   It checks if the signature mathematically matches the image digest.
@@ -111,7 +111,7 @@ When you run `ec validate image --image my-image@sha256:abc... --policy my-polic
 **High-Level Steps:**
 
 1.  **Parse Policy:** `ec-cli` reads the policy configuration to understand the verification requirements (public key, identity, Rekor URL, ignore Rekor?).
-2.  **Fetch Data:** It uses [OCI Interaction](04_oci_interaction_.md) to fetch the image manifest, config, and any `.sig` (signature) or `.att` (attestation) artifacts associated with the image digest in the registry.
+2.  **Fetch Data:** It uses [OCI Interaction](b2_04_oci_interaction_) to fetch the image manifest, config, and any `.sig` (signature) or `.att` (attestation) artifacts associated with the image digest in the registry.
 3.  **Prepare Cosign Options:** Based on the policy, it configures the `cosign.CheckOpts` structure, setting parameters like the public key verifier or the expected identities and Rekor client.
 4.  **Invoke Cosign Verification:** It calls the appropriate Cosign library functions (e.g., `VerifyImageSignatures`, `VerifyImageAttestations`) passing the image reference and the prepared `CheckOpts`.
 5.  **Cosign Performs Checks:** The Cosign library interacts with the registry, potentially Fulcio (to get root certificates), and Rekor (to verify transparency log entries) as needed.
@@ -230,7 +230,7 @@ This shows how the policy configuration (like `PublicKey`, `Identity`, `RekorUrl
 
 **2. Invoking Verification (`internal/evaluation_target/application_snapshot_image/application_snapshot_image.go`)**
 
-The `ApplicationSnapshotImage` type calls methods on the [OCI Interaction](04_oci_interaction_.md) client, which uses the Cosign library internally.
+The `ApplicationSnapshotImage` type calls methods on the [OCI Interaction](b2_04_oci_interaction_) client, which uses the Cosign library internally.
 
 ```go
 // Simplified concept from internal/evaluation_target/application_snapshot_image/application_snapshot_image.go
@@ -349,11 +349,11 @@ Sigstore Integration is how `ec-cli` acts as a security guard, verifying the aut
 2.  Verify signed **attestations** (like SLSA provenance or SBOMs).
 3.  Optionally ensure signings are recorded in the **Rekor** transparency log.
 
-This verification is driven by your [Policy Definition & Evaluation](01_policy_definition___evaluation_.md) rules and happens seamlessly when you validate an [Application Snapshot](02_application_snapshot_.md). It provides strong cryptographic assurance that the software you are evaluating meets your security requirements.
+This verification is driven by your [Policy Definition & Evaluation](b2_01_policy_definition___evaluation_) rules and happens seamlessly when you validate an [Application Snapshot](b2_02_application_snapshot_). It provides strong cryptographic assurance that the software you are evaluating meets your security requirements.
 
 Now that we understand how `ec-cli` validates artifacts, how can we integrate these checks into automated pipelines?
 
-Let's move on to [Chapter 6: Tekton Task Integration](06_tekton_task_integration_.md) to see how `ec-cli` fits into CI/CD workflows.
+Let's move on to [Chapter 6: Tekton Task Integration](b2_06_tekton_task_integration_) to see how `ec-cli` fits into CI/CD workflows.
 
 ---
 
